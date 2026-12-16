@@ -12,11 +12,13 @@ export default function IntroVideo() {
 
     useEffect(() => {
         const lockScroll = () => {
+            document.body.style.position = "fixed";
             document.documentElement.style.overflow = "hidden";
             document.body.style.overflow = "hidden";
         };
 
         const unlockScroll = () => {
+            document.body.style.position = "";
             document.documentElement.style.overflow = "";
             document.body.style.overflow = "";
         };
@@ -42,13 +44,13 @@ export default function IntroVideo() {
             // Start outro
             const outroTimer = setTimeout(() => {
                 setClosingIntro(true);
-            }, 2000);
+            }, 1000);
 
             // Remove intro after animation
             removeTimerRef.current = setTimeout(() => {
                 setShowIntro(false);
                 unlockScroll();
-            }, 3200);
+            }, 2000);
 
             return () => {
                 clearTimeout(logoTimer);

@@ -413,7 +413,7 @@
 /* Project */
 /* ========================= */
 
-.Project_Preview{
+.Project_section{
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -436,7 +436,7 @@
   user-select: none;
 }
 /* Container for the whole section */
-.project_overview {
+.project_container {
   display: flex;
   max-width: 700px;
   flex-direction: column;
@@ -555,38 +555,40 @@
 
 
 
-/*CERTIFICATION AND OTHER - SECTION {violet,3}*/
+/*DESIGN AND PHOTO MANIPULATION - SECTION {violet,3}*/
 /* ================================== */
-/* CERTIFICATE AND OTHERS ACHIEVEMENT */
+/* GRAPHIC DESIGN AND PHOTO EDITING   */
 /* ================================== */
 
-.certificate_Preview{
+.design_section{
   display: flex;
   justify-content: center;
+  align-items: center;
   text-align: center;
-
-  padding-bottom: 80px;
+  min-height: 100vh;
+  width: 100%;
 }
 
-.Certificate_overview{
-  max-width: 800px;
+
+.design_container{
+  max-width: 1100px;
 }
 
-.Certificate_overview h1{
+.design_container h1{
   padding-bottom: 30px;
 }
 
 
-.certificate_grid {
+.design_grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 50px;
+  gap: 70px;
 }
 
 .card {
   position: relative;
-  width: 350px;
-  height: 200px;
+  width: 500px;
+  height: 100%;
   background-color: rgba(107, 0, 0, 0.92);
   border-radius: 10px;
   display: flex;
@@ -597,7 +599,7 @@
   transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.certificate_Image {
+.design_Image {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -628,6 +630,7 @@
   transform: rotateX(-90deg);
   transform-origin: bottom;
   transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -659,14 +662,243 @@
 
 
 
+/*CERTIFICATE & ACHIEVEMENT - SECTION {violet,3}*/
+/* ================================== */
+/* ACHIEVEMENT AND CERTIFICATE        */
+/* ================================== */
+
+.certificate_section {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+}
+
+.certificate_container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.certificate_carousel {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.certificate_cards {
+  position: relative;
+  width: 780px;
+  height: 440px;
+  perspective: 1600px;
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+}
+
+/* ---------- CARD (position driven by CSS variables) ---------- */
+.certificate_card {
+  --x: 0%;
+  --y: 0%;
+  --z: 0px;
+  --ry: 0deg;
+  --s: 1;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 75%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+
+  transform:
+    translate(calc(-50% + var(--x)), calc(-50% + var(--y)))
+    translateZ(var(--z))
+    rotateY(var(--ry))
+    scale(var(--s));
+  transform-origin: center center;
+
+  transition:
+    transform 900ms cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 600ms ease,
+    filter 600ms ease,
+    box-shadow 600ms ease;
+
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  cursor: pointer;
+}
+
+.certificate_card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+
+}
+
+/* ---------- POSITIONS ---------- */
+.left {
+  --x: -65%;
+  --z: -100px;
+  --ry: 24deg;
+  --s: 0.72;
+  opacity: 0.55;
+  filter: brightness(0.72) blur(1px);
+  z-index: 2;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.right {
+  --x: 65%;
+  --z: -100px;
+  --ry: -24deg;
+  --s: 0.72;
+  opacity: 0.55;
+  filter: brightness(0.72) blur(1px);
+  z-index: 2;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.center {
+  --z: 80px;
+  opacity: 1;
+  filter: brightness(1) blur(0);
+  z-index: 3;
+  cursor: default;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.28);
+}
+
+.center:hover {
+  --y: -4%;
+  --z: 100px;
+  --s: 1.035;
+}
+
+/* Cards parked behind the scene – they slide in/out from behind the center */
+.hidden_left {
+  --x: -20%;
+  --z: -300px;
+  --ry: 30deg;
+  --s: 0.55;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hidden_right {
+  --x: 20%;
+  --z: -300px;
+  --ry: -30deg;
+  --s: 0.55;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- CAPTION + DOTS (centered) ---------- */
+.certificate_caption {
+  margin: 28px 0 14px;
+  width: 100%;
+  text-align: center;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  animation: captionIn 600ms cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.certificate_dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.45);
+  cursor: pointer;
+  transition: width 400ms cubic-bezier(0.25, 1, 0.5, 1), background 300ms ease;
+}
+
+.dot:hover {
+  background: rgba(128, 128, 128, 0.8);
+}
+
+.dot_active {
+  width: 26px;
+  background: #222;
+}
 
 
 
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .certificate_section {
+    min-height: 480px;
+    padding: 60px 10px;
+  }
 
+  .certificate_carousel {
+    gap: 5px;
+  }
 
+  .certificate_cards {
+    width: 100%;
+    height: 300px;
+  }
 
+  .certificate_card {
+    width: 85%;
+  }
 
+  .left  { --x: -60%; --s: 0.62; --ry: 15deg; }
+  .right { --x: 60%;  --s: 0.62; --ry: -15deg; }
+  .center { --z: 40px; }
 
+  .carousel_button {
+    width: 35px;
+    height: 35px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .certificate_card,
+  .carousel_button,
+  .dot {
+    transition: none;
+  }
+  .certificate_caption {
+    animation: none;
+  }
+}
 
 
 /*RESPONSIVE SECTION  {black,3}*/
